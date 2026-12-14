@@ -1,0 +1,22 @@
+identity:
+  name: ask_pipeworx
+  author: pipeworx-io
+  label:
+    en_US: Ask Pipeworx
+description:
+  human:
+    en_US: Ask a factual or current-data question in plain language; Pipeworx routes it to the right public source and returns the answer with citations.
+  llm: Ask a factual or current-data question in plain language (company filings, economics, drugs, patents, weather, prices, government records). Returns the answer from the matched public source with its citations.
+parameters:
+  - name: question
+    type: string
+    required: true
+    label:
+      en_US: Question
+    human_description:
+      en_US: The question in natural language, for example "Apple latest 10-K revenue".
+    llm_description: The question in natural language.
+    form: llm
+extra:
+  python:
+    source: tools/ask_pipeworx.py

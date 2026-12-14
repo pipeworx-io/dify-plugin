@@ -1,0 +1,34 @@
+identity:
+  name: discover_tools
+  author: pipeworx-io
+  label:
+    en_US: Discover tools
+description:
+  human:
+    en_US: Describe a task and get back the matching Pipeworx tools, with descriptions and input schemas.
+  llm: Find Pipeworx data tools that fit a task. Returns matching tool names, the pack they belong to, descriptions and input schemas.
+parameters:
+  - name: task
+    type: string
+    required: true
+    label:
+      en_US: Task
+    human_description:
+      en_US: What you want to do, for example "look up a company's SEC filings".
+    llm_description: A short description of the task or topic to find tools for.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 5
+    min: 1
+    max: 20
+    label:
+      en_US: Max results
+    human_description:
+      en_US: Maximum number of tools to return (1 to 20).
+    llm_description: Maximum number of tools to return.
+    form: form
+extra:
+  python:
+    source: tools/discover_tools.py

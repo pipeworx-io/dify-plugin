@@ -1,0 +1,29 @@
+identity:
+  author: pipeworx-io
+  name: pipeworx
+  label:
+    en_US: Pipeworx
+  description:
+    en_US: Live data from thousands of public sources, with citations. Ask in plain language, or discover which tool fits a task.
+  icon: icon.png
+  tags:
+    - search
+    - finance
+    - utilities
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: Pipeworx API key (optional)
+    placeholder:
+      en_US: Leave empty to use Pipeworx anonymously
+    help:
+      en_US: Optional. Anonymous use works; an API key raises your usage allowance. Get one at https://pipeworx.io
+    url: https://pipeworx.io
+tools:
+  - tools/ask_pipeworx.yaml
+  - tools/discover_tools.yaml
+extra:
+  python:
+    source: provider/pipeworx.py
